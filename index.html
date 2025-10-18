@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Rock-Paper-Scissors</title>
+    <style>
+      body {
+        background-color: rgb(25, 25, 25);
+        color: white;
+        font-family: Arial;
+      }
+
+      .title {
+        font-size: 30px;
+        font-weight: bold;
+      }
+      .Choice {
+        cursor: pointer;
+        background-color: black;
+        border: none;
+      }
+    </style>      
+  </head>
+  
+  <body>
+    <p class = "title">Score</p>
+    <div id="output"></div>
+    <p class = "title">Rock Paper Scissors</p>
+    <button onclick="
+        Play_game('Rock')
+      "
+      class="Choice"><img src = "rock-emoji.png" width="80" height="80">
+      </button>
+      
+      <button onclick="
+        Play_game('Paper')
+      "
+      class="Choice"><img src = "paper-emoji.png" width="80" height="80">
+      </button>
+
+      <button onclick="
+        Play_game('Scissors')
+      "
+      class="Choice"><img src = "scissors-emoji.png" width="80" height="80">
+      </button>
+
+      <button onclick = "
+        score.wins = 0
+        score.loses = 0
+        score.ties = 0
+        localStorage.removeItem('score');
+        const output = document.getElementById('output')
+        output.innerHTML = `Wins: ${score.wins} <br>Losses: ${score.loses}<br>Ties: ${score.ties}<br>`;
+      ">reset score</button>
+
+      <div id="msg"></div> 
+    <script>
+      result = ''
+      function Play_game(user_choice) {
+        let computer_choice = getComputerChoice();
+        let msgd = document.getElementById('msg')
+        if (user_choice === computer_choice) {
+          result = '<p>It’s a tie!</p>';
+          score.ties++;
+        }
+
+        else if (user_choice === 'Rock') {
+          if (computer_choice === 'Scissors') {
+            result = '<p>You win!</p>';
+            score.wins++;
+          } else {
+            result = '<p>You lose!</p>';
+            score.loses++;
+          }
+        }
+
+        else if (user_choice === 'Paper') {
+          if (computer_choice === 'Rock') {
+            result = '<p>You win!</p>';
+            score.wins++;
+          } else {
+            result = '<p>You lose!</p>';
+            score.loses++;
+          }
+        }
+
+        else if (user_choice === 'Scissors') {
+          if (computer_choice === 'Paper') {
+            result = '<p>You win!</p>';
+            score.wins++;
+          } else {
+            result = '<p>You lose!</p>';
+            score.loses++;
+          }
+        }
+
+        localStorage.setItem('score',JSON.stringify(score))
+        const output = document.getElementById('output')
+        output.innerHTML = `Wins: ${score.wins} <br>Losses: ${score.loses}<br>Ties: ${score.ties}<br>`;
+        msgd.innerHTML = result
+
+      }
+      let score = JSON.parse(localStorage.getItem('score')) || {
+        wins: 0,
+        loses: 0,
+        ties: 0
+      };
+      const output = document.getElementById('output');
+      output.innerHTML = `Wins: ${score.wins} <br>Losses: ${score.loses}<br>Ties: ${score.ties}`;
+      let options = ["Rock", "Paper", "Scissors"];
+      function getComputerChoice(){
+        return options[Math.floor(Math.random() * options.length)];
+      }
+    </script>
+  </body>
+</html>
